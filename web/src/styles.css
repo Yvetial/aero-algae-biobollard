@@ -1,0 +1,65 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --color-lab: #F6F8F7;
+  --color-ink: #18201D;
+  --color-ink-soft: #46534E;
+  --color-ink-mute: #6B7A74;
+  --color-chl: #16A34A;
+  --color-chl-deep: #1B6E2D;
+  --color-chl-light: #DCFCE7;
+  --color-line: #DDE5E1;
+  --color-card: #FFFFFF;
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-lab);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.glass {
+  background: rgba(255,255,255,.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: 0 1px 0 rgba(24,32,29,.04), 0 12px 30px -18px rgba(24,32,29,.25);
+}
+
+.grid-paper {
+  background-image: linear-gradient(rgba(24,32,29,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(24,32,29,.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes bubble-rise {
+  0% { transform: translateY(0) scale(.7); opacity: 0; }
+  12% { opacity: .9; }
+  88% { opacity: .8; }
+  100% { transform: translateY(var(--rise, -120px)) scale(1.15); opacity: 0; }
+}
+.bubble { animation: bubble-rise var(--dur, 4s) linear infinite; animation-delay: var(--delay, 0s); }
+
+@keyframes pulse-ring { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+.aqi-pulse { animation: pulse-ring 2.2s ease-in-out infinite; }
+
+@keyframes led-glow { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
+.led-glow { animation: led-glow 3.2s ease-in-out infinite; }
+
+@keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.float-y { animation: float-y 5s ease-in-out infinite; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 14s linear infinite; transform-origin: center; }
+
+.focus-ring:focus-visible { outline: 2px solid var(--color-chl); outline-offset: 2px; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+input[type=range] { accent-color: var(--color-chl); }
