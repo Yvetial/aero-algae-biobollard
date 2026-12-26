@@ -1,0 +1,7 @@
+{
+  "": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd web && npm install",
+  "buildCommand": "cd web && node build.mjs",
+  "outputDirectory": "web/dist"
+}
